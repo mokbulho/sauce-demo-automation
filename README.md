@@ -1,5 +1,7 @@
 # opencart-playwright-automation
 
+[![Playwright Tests](https://github.com/mokbulho/sauce-demo-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/mokbulho/sauce-demo-automation/actions/workflows/playwright.yml)
+
 Playwright + TypeScript automation framework covering **OpenCart** web UI (Page Object Model), **REST API** (`fakestoreapi.com`), and **MySQL** database checks, with Allure and custom HTML reporting, plus Docker and GitHub Actions support.
 
 > See [CLAUDE.md](CLAUDE.md) for architecture notes aimed at AI coding agents working in this repo.
