@@ -20,7 +20,7 @@ on:
           - test:api
           - test:web
           - test:datadriven
-        default: "test:e2e"
+        default: "test:api"
       browser:
         description: "Select browser"
         type: choice
@@ -61,8 +61,12 @@ jobs:
         run: Copy-Item .env.example .env
 
       - name: 🧪 Run Playwright Tests
+        # Defaults to the API suite: it's the only one that doesn't need a
+        # reachable OpenCart/Admin/MySQL instance, which CI doesn't have.
+        # Pick another suite via workflow_dispatch once a real test
+        # environment is wired up (real .env values as secrets).
         run: |
-          $suite = "${{ github.event.inputs.test_suite || 'test:e2e' }}"
+          $suite = "${{ github.event.inputs.test_suite || 'test:api' }}"
           $browser = "${{ github.event.inputs.browser || 'chromium' }}"
           $mode = "${{ github.event.inputs.mode || 'headless' }}"
           $tag = $suite -replace 'test:', ''
