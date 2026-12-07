@@ -57,10 +57,12 @@ jobs:
       - name: 🎭 Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: ⚙️ Create .env File
-        run: Copy-Item .env.example .env
-
       - name: 🧪 Run Playwright Tests
+        # No .env file is created here on purpose: .env.example's placeholder
+        # values (e.g. API_BASE_URL=YOUR_API_BASE_URL) are non-empty strings,
+        # so they'd defeat every spec's `process.env.X || <real default>`
+        # fallback instead of being skipped. Each API spec already falls back
+        # to real, working values for fakestoreapi.com when the var is unset.
         # Defaults to the API suite: it's the only one that doesn't need a
         # reachable OpenCart/Admin/MySQL instance, which CI doesn't have.
         # Pick another suite via workflow_dispatch once a real test
